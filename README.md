@@ -1,35 +1,67 @@
-# Clock
+# clock
 
-A lightweight Python CLI tool for timer and clock management.
+A smooth, interactive terminal & Python library timer/alarm package created by Kang Tae-yoon (MIT License).
 
 ## Installation
 
-Install via PyPI:
-pip install clock
+```bash
+pip install .
+```
 
-Or install directly from the release package:
-pip3 install https://github.com/user-attachments/files/33238987/clock_v1.0.0.zip
+Or use the interactive helper script (checks if an older version is already installed and asks before overwriting):
+
+```bash
+./install.sh
+```
 
 ## Usage
 
-### 1. Basic Timer Command
-Specify time using a 5-character format (4 digits + unit: s/m/h). Multiple units can be combined with spaces.
+### Timers
 
-Examples:
-clock 0005s                   # 5 seconds
-clock 0010m                   # 10 minutes
-clock 0001h                   # 1 hour
-clock 0001h 0010m 0005s       # 1 hour, 10 minutes, and 5 seconds
+```bash
+clock 90s
+clock 1m30s
+clock 2m 5s
+clock 0.5s
+clock 1h 30m
+```
 
-Running `clock` without arguments displays the usage guide.
+### Alarms (uses local system timezone automatically)
 
-### 2. Custom Alarm Sound
-Set or change the alarm sound file:
-clock --sound my_alarm.wav
+```bash
+clock 08:30              # Today at 08:30 (or tomorrow if passed)
+clock :45                # Minute 45 of this hour (or next hour if passed)
+clock 45분               # Same as :45
+clock 2026-12-28 08:00   # Full date + time
+clock 12-28 08:00        # Month-day + time
+clock 12/28 8:30         # Slash format
+clock 12월 28일 08:30    # Korean date + time
+clock alarm 08:30        # Explicit alarm subcommand
+```
 
-### 3. Module Execution
-python3 -m clock.cli 0005s
+### Sound & Help
 
-## License
+```bash
+clock -sound="/path/to/sound.wav"
+clock -sound="default"
+clock --help
+clock --version
+```
 
-This project is licensed under the MIT License.
+### Keyboard Controls (interactive terminals)
+
+- `Space` — pause / resume
+- `q` or `Ctrl+C` — stop and exit
+
+User alarm preferences are stored in `~/.config/clock` (`$XDG_CONFIG_HOME/clock` on Linux/macOS or `%APPDATA%\clock` on Windows). If no packaged `default_alarm.wav` is present, a default two-tone alarm WAV is synthesized automatically using the Python standard library.
+
+### Python API
+
+```python
+from clock import Timer, parse_alarm
+
+timer = Timer(10)
+timer.start()
+
+target = parse_alarm(["08:30"])
+```
